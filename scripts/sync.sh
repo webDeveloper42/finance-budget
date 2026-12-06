@@ -25,7 +25,10 @@ while [ $# -gt 0 ]; do
 done
 
 PY="${FINANCE_BUDGET_PYTHON:-python3}"
-DATA="$(PYTHONPATH="$ROOT" "$PY" -c 'from finance_budget.model import data_dir; print(data_dir())' 2>/dev/null || echo "$HOME")"
+# Same folder as finance_budget.model.data_dir(), worked out here so a broken edit can't move the log.
+if [ -n "${FINANCE_BUDGET_DATA:-}" ]; then DATA="$FINANCE_BUDGET_DATA"
+elif [ "$(uname -s)" = Darwin ]; then DATA="$HOME/Library/Application Support/Finance Budget"
+else DATA="${XDG_DATA_HOME:-$HOME/.local/share}/finance-budget"; fi
 mkdir -p "$DATA" 2>/dev/null
 LOG="$DATA/sync.log"
 say() { if [ "$AUTO" = 1 ]; then printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M')" "$*" >>"$LOG"; else printf '  %s\n' "$*"; fi; }
