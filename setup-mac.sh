@@ -104,7 +104,7 @@ fi
 
 # ── 3. Make sure it works ──
 echo "  Running the tests…"
-TESTLOG="$(mktemp -t finance-budget-tests)"
+TESTLOG="$(mktemp "${TMPDIR:-/tmp}/finance-budget-tests.XXXXXX")"
 if "$PY" -m unittest discover -s tests >"$TESTLOG" 2>&1; then
   ok "Tests passed"; rm -f "$TESTLOG"
 else
