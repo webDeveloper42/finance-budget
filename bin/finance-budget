@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Finance Budget: private zero-based budgeting (terminal app, web page, quick commands)
+SRC="${BASH_SOURCE[0]}"
+while [ -L "$SRC" ]; do  # follow the symlink setup puts on your PATH back to the app folder
+  LINK="$(readlink "$SRC")"; case "$LINK" in /*) SRC="$LINK" ;; *) SRC="$(dirname "$SRC")/$LINK" ;; esac
+done
+ROOT="$(cd "$(dirname "$SRC")/.." && pwd)"
+PY="${FINANCE_BUDGET_PYTHON:-python3}"
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m finance_budget "$@"

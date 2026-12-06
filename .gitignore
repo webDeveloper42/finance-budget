@@ -1,0 +1,18 @@
+# Code only. Your budget lives outside this folder (see README), and none of these may ever be committed.
+__pycache__/
+*.pyc
+*.db
+*.db-*
+*.sqlite*
+*.csv
+*.ofx
+*.qfx
+*.qif
+*.json
+penny-history
+mySystem*.txt
+incoming/
+backups/
+.DS_Store
+*.log
+.env

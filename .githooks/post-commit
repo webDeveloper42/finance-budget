@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Sends each commit to GitHub right away, in the background. If GitHub has newer changes,
+# the push is refused harmlessly and the next `finance-budget sync` (or the automatic one) merges them.
+[ -n "$FINANCE_BUDGET_SYNCING" ] && exit 0   # sync.sh pushes for itself
+( git push -q origin HEAD:main >/dev/null 2>&1 & )
+exit 0

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Stops a commit that would put budget data or personal files in the (public) repo.
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -E -i '\.(db|sqlite[0-9]*|csv|ofx|qfx|qif|json|log)$|(^|/)(penny-history|incoming/|backups/|mySystem[^/]*\.txt|\.env)' || true)
+if [ -n "$bad" ]; then
+  echo "finance-budget: refusing to commit files that can hold budget data or personal notes:" >&2
+  echo "$bad" | sed 's/^/  /' >&2
+  echo "Your budget lives outside the app folder; keep it there. (git rm --cached <file> to unstage)" >&2
+  exit 1
+fi
+big=$(git diff --cached --name-only --diff-filter=ACMR | while read -r f; do
+  [ -f "$f" ] && [ "$(wc -c <"$f")" -gt 1000000 ] && echo "$f"; done || true)
+if [ -n "$big" ]; then
+  echo "finance-budget: refusing files over 1 MB (code is never that big):" >&2; echo "$big" | sed 's/^/  /' >&2; exit 1
+fi
+exit 0
